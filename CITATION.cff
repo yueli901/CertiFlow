@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use CertiFlow, please cite the paper below."
+type: software
+title: CertiFlow
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/yueli901/CertiFlow"
+authors:
+  - family-names: Li
+    given-names: Yue
+    orcid: "https://orcid.org/0000-0002-0947-5374"
+  - family-names: Chen
+    given-names: Shujuan
+    orcid: "https://orcid.org/0000-0001-6829-6547"
+  - family-names: Jin
+    given-names: Ying
+    orcid: "https://orcid.org/0000-0003-2683-6829"
+preferred-citation:
+  type: article
+  title: "Certified benefit intervals for network changes under user equilibrium"
+  year: 2026
+  authors:
+    - family-names: Li
+      given-names: Yue
+    - family-names: Chen
+      given-names: Shujuan
+    - family-names: Jin
+      given-names: Ying

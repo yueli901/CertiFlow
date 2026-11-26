@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "certiflow-ue"
+dynamic = ["version"]
+description = "Certified accuracy for user-equilibrium traffic assignment and scheme appraisal"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Yue Li"}, {name = "Shujuan Chen"}, {name = "Ying Jin"}]
+keywords = ["traffic assignment", "user equilibrium", "transport appraisal", "verified computation"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = ["numpy>=1.21", "scipy>=1.7"]
+
+[project.scripts]
+certiflow = "certiflow_ue.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yueli901/CertiFlow"
+Documentation = "https://github.com/yueli901/CertiFlow/blob/main/docs/user_guide.md"
+Issues = "https://github.com/yueli901/CertiFlow/issues"
+
+[tool.setuptools.dynamic]
+version = {attr = "certiflow_ue.__version__"}

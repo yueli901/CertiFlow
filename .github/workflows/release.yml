@@ -1,0 +1,56 @@
+# Publishes to PyPI when a GitHub release is published, and to TestPyPI when run by hand, in both cases only after
+# the full test matrix has passed on Linux, macOS and Windows. Both use trusted publishing, so the repository holds no
+# tokens.
+name: release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build twine pytest
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - run: python -m pip install dist/*.whl
+      - run: python -m pytest -q tests
+      - run: certiflow demo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+  testpypi:
+    if: github.event_name == 'workflow_dispatch'
+    needs: [tests, build]
+    runs-on: ubuntu-latest
+    environment: testpypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+  pypi:
+    if: github.event_name == 'release'
+    needs: [tests, build]
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
